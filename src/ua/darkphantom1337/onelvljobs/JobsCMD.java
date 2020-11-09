@@ -40,6 +40,10 @@ public class JobsCMD implements CommandExecutor {
 						return true;
 					}
 				}
+				if (args[0].equals("stats") && sender.hasPermission("jobs.stats")){
+					sender.sendMessage("§e[JOBS] §f-> §aУстроилось всего: §e" + plugin.cfg.getJobsAll());
+					return true;
+				}
 				if (plugin.cfg.getL("EnabledJobs").contains(args[0])) {
 					if (plugin.data.getCurrentJobs(((Player) sender).getUniqueId()).equals("NONE")) {
 						plugin.data.setCurrentJob(((Player) sender).getUniqueId(), args[0]);
@@ -57,6 +61,7 @@ public class JobsCMD implements CommandExecutor {
 						sender.sendMessage(plugin.cfg.get(args[0] + "JoinMsg"));
 						((Player) sender).sendTitle(plugin.cfg.get(args[0] + "JoinTitle"),
 								plugin.cfg.get(args[0] + "JoinSubTitle"));
+						plugin.cfg.addJobsAll();
 						return true;
 					} else {
 						sender.sendMessage(
@@ -81,7 +86,7 @@ public class JobsCMD implements CommandExecutor {
 							sender.sendMessage(
 									"§e[JOBS] §f-> §aСтартовая локация для работы §e" + args[1] + "§a установлена!");
 							sender.sendMessage(
-									"§e[JOBS] §f-> §aДля просмотра статистики используйте /jobs stats §e\" + args[1]");
+									"§e[JOBS] §f-> §aДля просмотра статистики используйте /jobs stats");
 							return false;
 						} else {
 							sender.sendMessage("§e[JOBS] §f-> §cДанная работа сейчас не активна! Добавье айди §e"

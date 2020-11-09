@@ -26,7 +26,6 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.inventory.meta.SkullMeta;
 
 public class JobsInventory implements Listener {
 
@@ -45,10 +44,9 @@ public class JobsInventory implements Listener {
 				(plugin.data.getCurrentJobs(id).equals("NONE") ? ""
 						: plugin.cfg.get(plugin.data.getCurrentJobs(id) + "JobName"))));
 		meta.setLore(r(plugin.cfg.getL("Inventory.ChestItemLore"), id));
-		meta.setCustomModelData(1337);
 		chest.setItemMeta(meta);
 		jobsmenu.setItem(1, chest);
-		ItemStack expb = new ItemStack(Material.EXPERIENCE_BOTTLE);
+		ItemStack expb = new ItemStack(Material.EXP_BOTTLE);
 		meta = expb.getItemMeta();
 		meta.setDisplayName(plugin.cfg.get("Inventory.BottleItemName"));
 		meta.setLore(r(plugin.cfg.getL("Inventory.BottleItemLore"), id));
@@ -82,7 +80,7 @@ public class JobsInventory implements Listener {
 				if (e.getView().getTitle().equals("                §eМеню Работ")) {
 					if (e.getCurrentItem() != null && e.getCurrentItem().hasItemMeta()
 							&& e.getCurrentItem().getItemMeta().hasDisplayName()) {
-						if (e.getCurrentItem().getItemMeta().hasCustomModelData() && e.getCurrentItem().getItemMeta().getCustomModelData() == 1337) {
+						if (e.getCurrentItem().getItemMeta().hasDisplayName() && e.getCurrentItem().getItemMeta().getDisplayName().contains("Работа")) {
 							String job = plugin.data.getCurrentJobs(e.getWhoClicked().getUniqueId());
 							if (!job.equals("NONE")) {
 								plugin.boss_bar.get(e.getWhoClicked().getUniqueId()).removePlayer((Player)e.getWhoClicked());

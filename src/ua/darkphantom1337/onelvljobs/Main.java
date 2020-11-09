@@ -26,7 +26,6 @@ public class Main extends JavaPlugin {
 
 	public void onEnable() {
 		try {
-			
 			cfg = new ConfigFile(this);
 			data = new DataFile(this);
 			Bukkit.getPluginManager().registerEvents(new Events(this), this);
