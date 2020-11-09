@@ -1,0 +1,9 @@
+name: OneLvlJobs
+version: 1.0.0
+author: DarkPhantom1337
+description: OneLvlJobs plugin
+main: ua.darkphantom1337.onelvljobs.Main
+api-version: 1.16
+depend: Vault
+commands:
+  jobs:
