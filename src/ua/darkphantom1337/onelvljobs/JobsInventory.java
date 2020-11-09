@@ -88,6 +88,7 @@ public class JobsInventory implements Listener {
 								plugin.boss_bar.get(e.getWhoClicked().getUniqueId()).removePlayer((Player)e.getWhoClicked());
 								plugin.action.remove(e.getWhoClicked().getUniqueId());
 								plugin.data.setCurrentJob(e.getWhoClicked().getUniqueId(),"NONE");
+								plugin.in_job.remove(e.getWhoClicked().getUniqueId());
 								e.getWhoClicked().sendMessage(plugin.cfg.get(job + "ExitMsg"));
 								((Player) e.getWhoClicked()).sendTitle(plugin.cfg.get(job + "ExitTitle"), plugin.cfg.get(job + "ExitSubTitle"));
 							}
