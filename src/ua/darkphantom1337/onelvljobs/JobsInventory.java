@@ -15,8 +15,10 @@ import java.util.UUID;
 
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.Statistic;
+import org.bukkit.boss.BossBar;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -83,12 +85,33 @@ public class JobsInventory implements Listener {
 						if (e.getCurrentItem().getItemMeta().hasDisplayName() && e.getCurrentItem().getItemMeta().getDisplayName().contains("Работа")) {
 							String job = plugin.data.getCurrentJobs(e.getWhoClicked().getUniqueId());
 							if (!job.equals("NONE")) {
+
 								plugin.boss_bar.get(e.getWhoClicked().getUniqueId()).removePlayer((Player)e.getWhoClicked());
 								plugin.action.remove(e.getWhoClicked().getUniqueId());
 								plugin.data.setCurrentJob(e.getWhoClicked().getUniqueId(),"NONE");
 								plugin.in_job.remove(e.getWhoClicked().getUniqueId());
 								e.getWhoClicked().sendMessage(plugin.cfg.get(job + "ExitMsg"));
 								((Player) e.getWhoClicked()).sendTitle(plugin.cfg.get(job + "ExitTitle"), plugin.cfg.get(job + "ExitSubTitle"));
+							} else {
+								e.getWhoClicked().setGameMode(GameMode.SURVIVAL);
+								((Player) e.getWhoClicked()).setFlying(false);
+								
+								plugin.data.setCurrentJob(e.getWhoClicked().getUniqueId(), plugin.actual.get(e.getWhoClicked().getUniqueId()));
+								plugin.setAction(e.getWhoClicked().getUniqueId(), "Take");
+								BossBar bar = Bukkit.getServer().createBossBar(
+										plugin.cfg
+												.get(plugin.actual.get(e.getWhoClicked().getUniqueId()) + (plugin.getAction(e.getWhoClicked().getUniqueId()).equals("Take")
+														? "BossbarTakeTitle"
+														: "BossbarSetTitle")),
+										plugin.cfg.getBarColor(plugin.actual.get(e.getWhoClicked().getUniqueId()) + "BossBarColor"),
+										plugin.cfg.getBarStyle(plugin.actual.get(e.getWhoClicked().getUniqueId()) + "BossBarSegments"));
+								bar.addPlayer((Player) e.getWhoClicked());
+								plugin.boss_bar.put(e.getWhoClicked().getUniqueId(), bar);
+								plugin.in_job.add(e.getWhoClicked().getUniqueId());
+								e.getWhoClicked().sendMessage(plugin.cfg.get(plugin.actual.get(e.getWhoClicked().getUniqueId()) + "JoinMsg"));
+								((Player) e.getWhoClicked()).sendTitle(plugin.cfg.get(plugin.actual.get(e.getWhoClicked().getUniqueId()) + "JoinTitle"),
+										plugin.cfg.get(plugin.actual.get(e.getWhoClicked().getUniqueId()) + "JoinSubTitle"));
+								plugin.cfg.addJobsAll();
 							}
 							e.getWhoClicked().closeInventory();
 							return;

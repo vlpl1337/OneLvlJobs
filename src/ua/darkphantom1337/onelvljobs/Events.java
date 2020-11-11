@@ -8,10 +8,16 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerToggleSprintEvent;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
+
+import com.destroystokyo.paper.event.player.PlayerJumpEvent;
 
 public class Events implements Listener {
 
@@ -58,6 +64,22 @@ public class Events implements Listener {
 		}
 	}
 
+	@EventHandler
+	public void onJump(PlayerJumpEvent e) {
+		if (plugin.in_job.contains(e.getPlayer().getUniqueId()) && !plugin.getAction(e.getPlayer().getUniqueId()).equals("Take")) {
+			e.getPlayer().sendMessage("§cВам запрещено прыгать, когда несешь товар!");
+			e.setCancelled(true);
+		}
+	}
+ 
+	@EventHandler
+	public void onCmd(PlayerCommandPreprocessEvent e) {
+		if (plugin.in_job.contains(e.getPlayer().getUniqueId()) && !e.getMessage().split(" ")[0].contains("jobs")) {
+			e.getPlayer().sendMessage("§cКоманды не доступны во время работы!");
+			e.setCancelled(true);
+		}
+	}
+
 	@SuppressWarnings("deprecation")
 	@EventHandler
 	public void onPlayerClick(PlayerInteractEvent e) {
@@ -71,6 +93,7 @@ public class Events implements Listener {
 						if (e.getClickedBlock().getType().equals(plugin.cfg.getBlockTakeMaterial(job))) {
 							plugin.boss_bar.get(id).setTitle(plugin.cfg.get(job + "BossbarSetTitle"));
 							plugin.setAction(id, "Set");
+							p.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 9999999, 1));
 							e.setCancelled(true);
 						}
 					} else {
@@ -78,6 +101,7 @@ public class Events implements Listener {
 							e.setCancelled(true);
 							plugin.boss_bar.get(id).setTitle(plugin.cfg.get(job + "BossbarTakeTitle"));
 							plugin.setAction(id, "Take");
+							p.removePotionEffect(PotionEffectType.SLOW);
 							if (plugin.data.getExp(id) + plugin.cfg.getBlockExp(plugin.data.getLevel(id)) >= plugin.cfg
 									.getExpToNextLevel(plugin.data.getLevel(id))) {
 								plugin.data.setLevel(id, plugin.data.getLevel(id) + 1);

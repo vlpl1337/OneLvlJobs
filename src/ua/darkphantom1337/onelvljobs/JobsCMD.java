@@ -46,26 +46,13 @@ public class JobsCMD implements CommandExecutor {
 				}
 				if (plugin.cfg.getL("EnabledJobs").contains(args[0])) {
 					if (plugin.data.getCurrentJobs(((Player) sender).getUniqueId()).equals("NONE")) {
-						plugin.data.setCurrentJob(((Player) sender).getUniqueId(), args[0]);
-						plugin.setAction(((Player) sender).getUniqueId(), "Take");
-						BossBar bar = Bukkit.getServer().createBossBar(
-								plugin.cfg
-										.get(args[0] + (plugin.getAction(((Player) sender).getUniqueId()).equals("Take")
-												? "BossbarTakeTitle"
-												: "BossbarSetTitle")),
-								plugin.cfg.getBarColor(args[0] + "BossBarColor"),
-								plugin.cfg.getBarStyle(args[0] + "BossBarSegments"));
-						bar.addPlayer((Player) sender);
-						plugin.boss_bar.put(((Player) sender).getUniqueId(), bar);
-						plugin.in_job.add(((Player) sender).getUniqueId());
-						sender.sendMessage(plugin.cfg.get(args[0] + "JoinMsg"));
-						((Player) sender).sendTitle(plugin.cfg.get(args[0] + "JoinTitle"),
-								plugin.cfg.get(args[0] + "JoinSubTitle"));
-						plugin.cfg.addJobsAll();
+						plugin.actual.put(((Player) sender).getUniqueId(), args[0]);
+						JobsInventory.openJobMenu((Player) sender);
 						return true;
 					} else {
-						sender.sendMessage(
-								"§e[JOBS] §f-> §cСначала увольтесь с текущей работы, после этого устройтесь на новую :-)");
+						JobsInventory.openJobMenu((Player) sender);
+						//sender.sendMessage(
+						//7		"§e[JOBS] §f-> §cСначала увольтесь с текущей работы, после этого устройтесь на новую :-)");
 						return true;
 					}
 				} else {

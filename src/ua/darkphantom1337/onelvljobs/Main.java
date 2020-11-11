@@ -19,10 +19,10 @@ public class Main extends JavaPlugin {
 	public ConfigFile cfg;
 	public DataFile data;
 	public HashMap<UUID, String> action = new HashMap<UUID, String>();
+	public HashMap<UUID, String> actual = new HashMap<UUID, String>();
 	public HashMap<UUID, BossBar> boss_bar = new HashMap<UUID, BossBar>();
 	public List<UUID> in_job = new ArrayList<UUID>();
     public Economy econ = null;
-
 
 	public void onEnable() {
 		try {
@@ -63,6 +63,7 @@ public class Main extends JavaPlugin {
 							p.teleport(cfg.getStartLocation(job));
 							p.sendMessage("§cВам запрещено выходить, пока Вы на работе!");
 						}
+						p.setFlying(false);
 					} else
 						in_job.remove(id);
 				}
